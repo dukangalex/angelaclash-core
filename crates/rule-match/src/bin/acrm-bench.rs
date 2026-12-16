@@ -12,6 +12,54 @@ use std::time::Instant;
 use angelaclash_rule_match::corpus::parse_corpus;
 use angelaclash_rule_match::RuleSet;
 
+#[cfg(windows)]
+fn rss_kb() -> i64 {
+    #[repr(C)]
+    struct ProcessMemoryCounters {
+        cb: u32,
+        page_fault_count: u32,
+        peak_working_set_size: usize,
+        working_set_size: usize,
+        quota_peak_paged_pool_usage: usize,
+        quota_paged_pool_usage: usize,
+        quota_peak_non_paged_pool_usage: usize,
+        quota_non_paged_pool_usage: usize,
+        pagefile_usage: usize,
+        peak_pagefile_usage: usize,
+    }
+    #[link(name = "psapi")]
+    extern "system" {
+        fn GetProcessMemoryInfo(
+            process: isize,
+            counters: *mut ProcessMemoryCounters,
+            cb: u32,
+        ) -> i32;
+    }
+    extern "system" {
+        fn GetCurrentProcess() -> isize;
+    }
+    let mut counters = ProcessMemoryCounters {
+        cb: std::mem::size_of::<ProcessMemoryCounters>() as u32,
+        page_fault_count: 0,
+        peak_working_set_size: 0,
+        working_set_size: 0,
+        quota_peak_paged_pool_usage: 0,
+        quota_paged_pool_usage: 0,
+        quota_peak_non_paged_pool_usage: 0,
+        quota_non_paged_pool_usage: 0,
+        pagefile_usage: 0,
+        peak_pagefile_usage: 0,
+    };
+    let ok = unsafe {
+        GetProcessMemoryInfo(GetCurrentProcess(), &mut counters, counters.cb)
+    };
+    if ok == 0 {
+        return -1;
+    }
+    (counters.working_set_size / 1024) as i64
+}
+
+#[cfg(not(windows))]
 fn rss_kb() -> i64 {
     let Ok(status) = std::fs::read_to_string("/proc/self/status") else {
         return -1;
@@ -26,6 +74,42 @@ fn rss_kb() -> i64 {
     -1
 }
 
+#[cfg(windows)]
+fn cpu_ticks() -> i64 {
+    #[repr(C)]
+    #[derive(Default)]
+    struct FileTime {
+        low: u32,
+        high: u32,
+    }
+    extern "system" {
+        fn GetCurrentProcess() -> isize;
+        fn GetProcessTimes(
+            process: isize,
+            creation: *mut FileTime,
+            exit: *mut FileTime,
+            kernel: *mut FileTime,
+            user: *mut FileTime,
+        ) -> i32;
+    }
+    let (mut c, mut e, mut k, mut u) = (
+        FileTime::default(),
+        FileTime::default(),
+        FileTime::default(),
+        FileTime::default(),
+    );
+    let ok = unsafe {
+        GetProcessTimes(GetCurrentProcess(), &mut c, &mut e, &mut k, &mut u)
+    };
+    if ok == 0 {
+        return 0;
+    }
+    // FILETIME unit is 100ns; convert to 100 ticks/sec
+    let total_100ns = ((k.high as i64) << 32 | k.low as i64) + ((u.high as i64) << 32 | u.low as i64);
+    total_100ns / 100_000
+}
+
+#[cfg(not(windows))]
 fn cpu_ticks() -> i64 {
     let Ok(stat) = std::fs::read_to_string("/proc/self/stat") else {
         return 0;
