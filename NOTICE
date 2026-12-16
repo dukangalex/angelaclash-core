@@ -1,0 +1,13 @@
+AngelaClash Core
+Copyright (C) 2026 dukangalex
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, version 3. See LICENSE for the full text.
+
+Acknowledgements
+
+- mihomo (MetaCubeX/mihomo, GPL-3.0): this project implements behavior
+  compatible with mihomo's configuration format and observable semantics.
+  mihomo is the compatibility baseline; no mihomo code is included.
+- Geo data used in tests comes from MetaCubeX/meta-rules-dat.

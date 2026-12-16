@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["crates/rule-match"]
+
+[workspace.package]
+edition = "2021"
+license = "GPL-3.0-only"
+repository = "https://github.com/dukangalex/angelaclash-core"
+
+[profile.release]
+lto = true
+codegen-units = 1
