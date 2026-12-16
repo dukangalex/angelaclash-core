@@ -1,0 +1,6 @@
+BENCH rust rules=38407 queries=20000 rounds=3 loadMs=79.8 rssBeforeKB=2584 rssAfterKB=12712 rssDeltaKB=10128 wallSec=0.140 cpuSec=0.100 qps=427452 p50ns=952 p99ns=5428 sink=1533393606
+BENCH go rules=38407 queries=20000 rounds=1 loadMs=288.4 rssBeforeKB=10264 rssAfterKB=56808 rssDeltaKB=46544 wallSec=24.379 cpuSec=23.440 qps=820 p50ns=1219599 p99ns=2797474 sink=511131202
+BENCH rust rules=38407 queries=20000 rounds=3 loadMs=129.1 rssBeforeKB=2660 rssAfterKB=12776 rssDeltaKB=10116 wallSec=0.211 cpuSec=0.110 qps=284017 p50ns=981 p99ns=5899 sink=1533393606
+BENCH go rules=38407 queries=20000 rounds=1 loadMs=1873.7 rssBeforeKB=10164 rssAfterKB=56328 rssDeltaKB=46164 wallSec=27.414 cpuSec=24.820 qps=730 p50ns=1256164 p99ns=4514269 sink=511131202
+BENCH rust rules=38407 queries=20000 rounds=3 loadMs=104.7 rssBeforeKB=2688 rssAfterKB=12680 rssDeltaKB=9992 wallSec=0.101 cpuSec=0.100 qps=594189 p50ns=952 p99ns=5428 sink=1533393606
+BENCH go rules=38407 queries=20000 rounds=1 loadMs=312.2 rssBeforeKB=10136 rssAfterKB=65436 rssDeltaKB=55300 wallSec=23.647 cpuSec=23.510 qps=846 p50ns=1214321 p99ns=3027429 sink=511131202

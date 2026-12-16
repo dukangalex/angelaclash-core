@@ -15,7 +15,8 @@ the next one starts:
 
 ## Module order
 
-1. Rule matching (in progress)
+1. Rule matching (desktop gate passed; library + FFI done;
+   real-device gate pending)
 2. DNS / fake-ip (only if module 1 clears its gate)
 3. Proxy groups, outbound protocols, TUN, API — order decided by measured
    benefit and coupling, lowest coupling first.

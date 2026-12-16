@@ -5,3 +5,11 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 description = "Rule matching module: mihomo-compatible semantics, golden-corpus verified"
+
+[lib]
+name = "angelaclash_rule_match"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+regex = "1.10"
+aho-corasick = "1.1"

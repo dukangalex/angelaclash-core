@@ -17,8 +17,9 @@ mihomo's documented and observed behavior is the compatibility baseline.
 Early development. Modules are replaced one at a time, each behind a
 compatibility gate:
 
-1. **Rule matching** — in progress. Golden-corpus differential testing
-   against mihomo behavior, then desktop A/B measurement.
+1. **Rule matching** — desktop gate passed. Library + C ABI done,
+   golden-corpus differential at 100% against mihomo behavior;
+   real-device measurement pending. See `docs/evidence/`.
 2. DNS / fake-ip — planned, only if module 1 proves its benefit.
 3. Further modules — decided by measured benefit, not enthusiasm.
 

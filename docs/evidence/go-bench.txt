@@ -1,0 +1,21 @@
+time="2026-12-16T13:13:43.366567021Z" level=info msg="Load GeoSite rule: cn"
+time="2026-12-16T13:13:43.724037110Z" level=info msg="Finished initial GeoSite rule cn => T32403, records: 110177"
+time="2026-12-16T13:13:43.724311672Z" level=info msg="Load GeoSite rule: category-ads-all"
+time="2026-12-16T13:13:43.744369686Z" level=info msg="Finished initial GeoSite rule category-ads-all => T32404, records: 917"
+time="2026-12-16T13:13:43.744563587Z" level=info msg="Load GeoIP rule: cn"
+time="2026-12-16T13:13:43.764050685Z" level=info msg="Finished initial GeoIP rule cn => T, records: 5431"
+BENCH go rules=38407 queries=20000 rounds=3 loadMs=420.6 rssBeforeKB=10296 rssAfterKB=63092 rssDeltaKB=52796 wallSec=240.114 cpuSec=78.840 qps=250 p50ns=1449253 p99ns=65659698 sink=1533393606
+time="2026-12-16T13:18:41.186456152Z" level=info msg="Load GeoSite rule: cn"
+time="2026-12-16T13:18:42.017904329Z" level=info msg="Finished initial GeoSite rule cn => T32403, records: 110177"
+time="2026-12-16T13:18:42.018084790Z" level=info msg="Load GeoSite rule: category-ads-all"
+time="2026-12-16T13:18:42.092577942Z" level=info msg="Finished initial GeoSite rule category-ads-all => T32404, records: 917"
+time="2026-12-16T13:18:42.092757231Z" level=info msg="Load GeoIP rule: cn"
+time="2026-12-16T13:18:42.117525878Z" level=info msg="Finished initial GeoIP rule cn => T32405, records: 5431"
+BENCH go rules=38407 queries=20000 rounds=3 loadMs=1020.3 rssBeforeKB=10384 rssAfterKB=58888 rssDeltaKB=48504 wallSec=147.599 cpuSec=75.410 qps=407 p50ns=1281441 p99ns=52581660 sink=1533393606
+time="2026-12-16T13:22:16.404298510Z" level=info msg="Load GeoSite rule: cn"
+time="2026-12-16T13:22:17.385632842Z" level=info msg="Finished initial GeoSite rule cn => T32403, records: 110177"
+time="2026-12-16T13:22:17.385976657Z" level=info msg="Load GeoSite rule: category-ads-all"
+time="2026-12-16T13:22:17.407327910Z" level=info msg="Finished initial GeoSite rule category-ads-all => T32404, records: 917"
+time="2026-12-16T13:22:17.407815612Z" level=info msg="Load GeoIP rule: cn"
+time="2026-12-16T13:22:17.498641663Z" level=info msg="Finished initial GeoIP rule cn => T32405, records: 5431"
+BENCH go rules=38407 queries=20000 rounds=3 loadMs=1189.6 rssBeforeKB=10296 rssAfterKB=52380 rssDeltaKB=42084 wallSec=135.520 cpuSec=74.470 qps=443 p50ns=1274421 p99ns=49935391 sink=1533393606
